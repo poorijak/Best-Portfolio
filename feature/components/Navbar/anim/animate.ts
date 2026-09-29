@@ -24,7 +24,7 @@ export const handleMenuToggle = (el: HTMLElement | null, isActive: boolean) => {
       split.lines,
       {
         yPercent: 100, // เริ่มจากข้างล่าง (ในกรอบตัวเอง)
-        clipPath: "inset(0% 0% 100% 0%)", // ตัดส่วนล่างทิ้งไว้ (ยังมองไม่เห็น)
+       clipPath: "inset(0% 0% 100% 0%)", // ตัดส่วนล่างทิ้งไว้ (ยังมองไม่เห็น)
         opacity: 0,
         duration: 0.2,
         stagger: 0.1,

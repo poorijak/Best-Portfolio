@@ -6,11 +6,19 @@ import TextMarqee from "@/feature/components/textMarqee/TextMarqee";
 import WorksTimeline from "@/feature/components/timeline/timeline-works";
 import Image from "next/image";
 import LetsknowSection from "@/feature/components/letknow/Letsknow";
+import Footer from "@/feature/components/footer/footer";
+
+const marqueeList = [
+  "Software Engineer",
+  "Creative Frontend Developer",
+  "Product Builder",
+  "Ux & ui Desginer",
+];
 
 export default async function Home() {
   return (
-    <main>
-      {/* <LoadingContent /> */}
+    <main className="relative">
+      <LoadingContent />
       <div className="bg-dot-grid bg-background flex min-h-screen">
         <HeroSection />
       </div>
@@ -36,11 +44,27 @@ export default async function Home() {
         <LetsknowSection />
       </div>
 
+      {/* <div className="bg-background pt-[130px]">
+        <TextMarqee className=" h-auto py-6">
+          {marqueeList.map((item, i) => (
+            <div key={i} className="flex items-center gap-5 pr-8">
+              <span className="font-sans text-[49px] font-bold uppercase text-black">
+                {item}
+              </span>
+              <Image
+                src="/icon/green-flower.7426aff1.avif"
+                alt="flower icon"
+                width={41}
+                height={41}
+                className="size-[41px] object-contain"
+              />
+            </div>
+          ))}
+        </TextMarqee>
+      </div> */}
 
+      <Footer />
 
-
-
-      <div className="bg-background h-[2000px]"></div>
     </main>
   );
 }

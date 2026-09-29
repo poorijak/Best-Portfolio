@@ -14,14 +14,23 @@ const list = [
   "Ux & ui Desginer",
 ];
 
-interface TextMarqeeProsp {
+interface TextMarqeeProps {
+  children?: React.ReactNode;
   className?: string;
   reverse?: boolean;
+  repeat?: number;
+  speed?: number;
 }
 
-const TextMarqee = ({ className, reverse = false }: TextMarqeeProsp) => {
-  const containerRef = useRef(null);
-  const movieContentRef = useRef(null);
+const TextMarqee = ({
+  children,
+  className,
+  reverse = false,
+  repeat = 4,
+  speed = 40,
+}: TextMarqeeProps) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const movieContentRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -29,7 +38,7 @@ const TextMarqee = ({ className, reverse = false }: TextMarqeeProsp) => {
 
       const tween = gsap.to(movieContentRef.current, {
         xPercent: 0,
-        duration: 40,
+        duration: speed,
         ease: "none",
         repeat: -1,
       });
@@ -63,20 +72,34 @@ const TextMarqee = ({ className, reverse = false }: TextMarqeeProsp) => {
     { scope: containerRef },
   );
 
+  const defaultContent = (
+    <>
+      {list.map((item, i) => (
+        <div key={i} className="flex items-center gap-4 pr-4">
+          <span className="text-xl font-bold text-[#3AA700] uppercase">
+            {item}
+          </span>
+          <div className="flex size-5 items-center justify-center">
+            <Star className="text-[#3AA700]" />
+          </div>
+        </div>
+      ))}
+    </>
+  );
+
   return (
     <div
       ref={containerRef}
-      className={cn("bg-primary relative z-50 h-12 w-full overflow-hidden py-2", className)}
+      className={cn(
+        "relative z-50 h-12 w-full overflow-hidden py-2",
+        !children && "bg-primary",
+        className,
+      )}
     >
       <div ref={movieContentRef} className="flex w-max items-center">
-        {[...list, ...list, ...list].map((item, i) => (
-          <div key={i} className="flex items-center gap-4 pr-4">
-            <span className="text-xl font-bold text-[#3AA700] uppercase">
-              {item}
-            </span>
-            <div className="flex size-5 items-center justify-center">
-              <Star className="text-[#3AA700]" />
-            </div>
+        {Array.from({ length: repeat }).map((_, i) => (
+          <div key={i} className="flex items-center">
+            {children || defaultContent}
           </div>
         ))}
       </div>
