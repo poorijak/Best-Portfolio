@@ -60,6 +60,7 @@ Used <b>GetX</b> for state management and navigation, and <b>SharedPreferences</
     alt: "Borrow Equiment/Lab CMM",
     recommendation: true,
     selected: true,
+    link: "https://borrow-web-dev.bbxst-hub.dev/",
     description: `Built an equipment borrowing and laboratory booking platform using <b>NextJS</b>, <b>NestJS</b>, and <b>PostgreSQL</b>. 
     Used <b>Redis</b> caching for frequently accessed equipment, category, course, and user data to reduce repeated database queries. 
     Used <b>BullMQ</b> to process background jobs, including document processing, without blocking API requests. 
@@ -135,6 +136,7 @@ Deployed the application on <b>Microsoft Azure</b>`,
     mainImage: "/works/donezo/donezo-mainImage.webp",
     mainImageSize: [3420, 1916],
     alt: "Donezo Todo Management",
+    link: "https://donez0.vercel.app/",
     selected: false,
     description: `Developed Donezo, a full-stack todo web application
 Implemented features to add and delete tasks
@@ -161,6 +163,7 @@ Deployed the application on <b>Vercel</b> with <b>NeonDB</b> as the cloud databa
     mainImageSize: [4500, 3000],
     alt: "Movie Explorer",
     selected: false,
+    link: "https://github.com/poorijak/Vex-E-commerce",
     description: `Developed a movie search web application using <b>Next.js</b>
 Designed the UI with <b>Framer</b> and implemented interactive animations using <b>Framer Motion</b>
 Fetched and displayed movie data from the <b>IMDb API</b>
@@ -173,6 +176,7 @@ Focused on creating a smooth and engaging interactive web experience`,
     mainImage: "/works/muchmedia/muchmedia-mainImage.webp",
     mainImageSize: [6000, 4500],
     alt: "MuchMedia",
+    link: "https://much-media.vercel.app/",
     selected: false,
     description: `Developed the MechMedia website, a multimedia platform built with <b>Next.js</b>, as a team-based second-year final project
 Designed the UI/UX and developed the navbar and Our Team sections

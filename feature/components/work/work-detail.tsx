@@ -85,13 +85,13 @@ export default function WorkDetail({
         >
           ← Back to projects
         </Link>
-        <h1 className="max-w-[800px] font-advercase text-center text-[clamp(40px,5.56vw,80px)] leading-[1.1] font-semibold tracking-tight text-white">
+        <h1 className="font-advercase max-w-[800px] text-center text-[clamp(40px,5.56vw,80px)] leading-[1.1] font-semibold tracking-tight text-white">
           {work.name}
         </h1>
       </section>
       <section className="mx-auto grid max-w-[1664px] gap-[60px] px-6 py-20 min-[810px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] min-[810px]:px-8">
-        <div className="flex h-fit flex-col gap-[60px] min-[810px]:sticky min-[810px]:top-20 min-[810px]:gap-[120px] min-[810px]:pt-[34px]">
-          <div className="flex flex-col gap-4">
+        <div className="flex h-fit flex-col gap-[60px] min-[810px]:sticky min-[810px]:top-20 min-[810px]:min-h-[calc(100svh-10rem)] min-[810px]:gap-[120px] min-[810px]:pt-[34px]">
+          <div className="flex flex-col gap-4 min-[810px]:flex-1">
             <Link
               href="/"
               className="self-start text-black/60 transition-colors hover:text-black"
@@ -100,7 +100,7 @@ export default function WorkDetail({
             </Link>
             <div className="border-t border-black/15 pt-4">
               <h2 className="text-xl font-bold">{work.name}</h2>
-              <span className="bg-primary mt-4 inline-block rounded-full px-4 py-1 text-xs text-black">
+              <span className="bg-primary font-bold mt-4 inline-block rounded-full px-4 py-1 text-xs text-black">
                 {work.category}
               </span>
               {work.description && (
@@ -113,6 +113,15 @@ export default function WorkDetail({
                 </p>
               )}
             </div>
+            {work.link && (
+              <Link
+                href={work.link}
+                data-icon-svg
+                className="bg-primary font-advercase mt-auto w-full rounded-xl py-2 text-center"
+              >
+                View Site
+              </Link>
+            )}
           </div>
           <nav
             aria-label="Project navigation"
