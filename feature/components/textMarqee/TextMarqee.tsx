@@ -18,6 +18,8 @@ interface TextMarqeeProps {
   children?: React.ReactNode;
   className?: string;
   reverse?: boolean;
+  fadeToWhite?: boolean;
+  enterFrom?: "left" | "right";
   repeat?: number;
   speed?: number;
 }
@@ -26,6 +28,8 @@ const TextMarqee = ({
   children,
   className,
   reverse = false,
+  fadeToWhite = false,
+  enterFrom,
   repeat = 4,
   speed = 40,
 }: TextMarqeeProps) => {
@@ -34,6 +38,40 @@ const TextMarqee = ({
 
   useGSAP(
     () => {
+      const trigger = enterFrom
+        ? containerRef.current?.parentElement
+        : containerRef.current;
+      const media = gsap.matchMedia();
+      if (enterFrom) {
+        media.add("(prefers-reduced-motion: no-preference)", () => {
+          gsap.fromTo(containerRef.current, {
+            xPercent: enterFrom === "left" ? -110 : 110,
+          }, {
+            xPercent: 0,
+            ease: "power2.inOut",
+            scrollTrigger: {
+              trigger,
+              start: "top bottom",
+              end: "bottom center",
+              scrub: 0.8,
+            },
+          });
+        });
+      }
+
+      if (fadeToWhite) {
+        gsap.fromTo(containerRef.current, { backgroundColor: "#b8fb00" }, {
+          backgroundColor: "#111111",
+          ease: "none",
+          scrollTrigger: {
+            trigger,
+            start: "top bottom",
+            end: "bottom center",
+            scrub: true,
+          },
+        });
+      }
+
       gsap.set(movieContentRef.current, { xPercent: -50 });
 
       const tween = gsap.to(movieContentRef.current, {
@@ -44,7 +82,7 @@ const TextMarqee = ({
       });
 
       ScrollTrigger.create({
-        trigger: containerRef.current,
+        trigger,
         start: "top bottom",
         end: "bottom top",
         onUpdate: (self) => {
@@ -68,6 +106,7 @@ const TextMarqee = ({
       });
 
       if (reverse) tween.timeScale(-1);
+      return () => media.revert();
     },
     { scope: containerRef },
   );
@@ -76,11 +115,11 @@ const TextMarqee = ({
     <>
       {list.map((item, i) => (
         <div key={i} className="flex items-center gap-4 pr-4">
-          <span className="text-xl font-bold text-[#3AA700] uppercase">
+          <span className={cn("text-xl font-bold uppercase", fadeToWhite ? "text-white" : "text-[#3AA700]")}>
             {item}
           </span>
           <div className="flex size-5 items-center justify-center">
-            <Star className="text-[#3AA700]" />
+            <Star className={fadeToWhite ? "text-white" : "text-[#3AA700]"} />
           </div>
         </div>
       ))}

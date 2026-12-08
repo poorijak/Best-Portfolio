@@ -3,6 +3,11 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant compact-nav {
+  @media (max-width: 760px), (max-aspect-ratio: 9/10) {
+    @slot;
+  }
+}
 
 body {
   background: #b8fb00;
@@ -156,6 +161,6 @@ body {
   }
 
   html {
-    @apply font-sans;
+    @apply font-advercase;
   }
 }

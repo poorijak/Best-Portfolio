@@ -10,7 +10,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useGSAP } from "@gsap/react";
 import LazyImage from "./lazyImage";
-import Link from "next/link";
+import { TransitionLink as Link } from "@/feature/components/loading/PageTransition";
 import { timelineScroll, animatePath } from "./anim/animate";
 
 interface WorksTimelineProps {
@@ -24,7 +24,6 @@ const WorksTimeline = ({ isFull = false }: WorksTimelineProps) => {
     ? getFullTimelineEntries()
     : getThreeYearRecentEntries();
   const pathRef = useRef<SVGPathElement>(null);
-  console.log(years);
 
   useGSAP(
     () => {
@@ -35,17 +34,36 @@ const WorksTimeline = ({ isFull = false }: WorksTimelineProps) => {
   );
 
   return (
-    <div className="relative md:px-20 px-10">
-      <h2 className={cn("pt-20 md:pt-50 font-bold", isFull ? "text-5xl md:text-9xl" : "text-4xl md:text-6xl")}>
+    <div className="relative overflow-x-clip px-10 pb-20 md:px-20 md:pb-32">
+      <h2
+        className={cn(
+          "pt-20 font-bold md:pt-50",
+          isFull ? "text-5xl md:text-9xl" : "text-4xl md:text-6xl",
+        )}
+      >
         Selected Works
       </h2>
 
       <div className="relative mt-20" ref={containerRef}>
         {entriesTimeline.map((entry) => (
-          <div key={entry.id} className="h-screen pointer-events-none" data-timeline="entry">
+          <div
+            key={entry.id}
+            className="pointer-events-none h-screen"
+            data-timeline="entry"
+          >
             <div className="relative h-full w-full">
-              {entry.work.map((work, i) => (
-                <div key={i} className={cn("absolute", work.image.position, work.image.layers)} data-timeline="work-item">
+              {entry.work.map((work) => (
+                <Link
+                  href={`/work/${work.id}`}
+                  data-icon-svg
+                  key={work.id}
+                  className={cn(
+                    "pointer-events-auto absolute focus-visible:outline-2 focus-visible:outline-offset-8",
+                    work.image.position,
+                    work.image.layers,
+                  )}
+                  data-timeline="work-item"
+                >
                   <div
                     className={cn(
                       "relative",
@@ -54,25 +72,27 @@ const WorksTimeline = ({ isFull = false }: WorksTimelineProps) => {
                     )}
                   >
                     <LazyImage
-                      src={work.image.src}
+                      src={work.mainImage}
                       fill
-                      alt={work.image.alt || ""}
+                      alt={work.alt}
                       className="object-cover"
                     />
                   </div>
                   <div className="mt-4">
-                    <h3 className="text-md md:text-xl font-semibold">{work.name}</h3>
-                    <span className="font-medium text-sm md:text-md text-[#888888]">
+                    <h3 className="text-md font-semibold md:text-xl">
+                      {work.name}
+                    </h3>
+                    <span className="md:text-md text-sm font-medium text-[#888888]">
                       {work.category}
                     </span>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
         ))}
 
-        <div className="absolute top-0 left-0 h-full w-full z-5">
+        <div className="pointer-events-none absolute top-0 left-0 z-5 h-full w-full">
           <div
             data-timeline="year-wrapper"
             className="text-year sticky top-0 left-0 flex min-h-screen w-full items-center justify-around"
@@ -81,7 +101,7 @@ const WorksTimeline = ({ isFull = false }: WorksTimelineProps) => {
               <div
                 key={i}
                 data-timeline="year"
-                className="absolute  top-1/2 left-0 flex w-full -translate-y-1/2 items-center justify-center leading-none"
+                className="absolute top-1/2 left-0 flex w-full -translate-y-1/2 items-center justify-center leading-none"
                 style={{ clipPath: "inset(12% 0px 12% 0px)" }}
               >
                 {year.split("").map((char, charIndex) => (
@@ -117,16 +137,6 @@ const WorksTimeline = ({ isFull = false }: WorksTimelineProps) => {
           />
         </svg>
       </div>
-
-      {!isFull && (
-        <div className="flex w-full items-center justify-center">
-          <Link href="/timeline">
-            <div className="text-md text-muted-foreground hover:bg-primary rounded-full bg-[#E8E8E8] px-5 py-4 font-medium transition-all duration-300 hover:text-white">
-              View Full Timeline
-            </div>
-          </Link>
-        </div>
-      )}
     </div>
   );
 };

@@ -1,110 +1,85 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRightIcon, ListIcon } from "@phosphor-icons/react";
-import Marquee from "./marquee";
-import { useGSAP } from "@gsap/react";
-import Link from "next/link";
-import { handleMenuToggle } from "./anim/animate";
+import { Download, House } from "lucide-react";
+import { useLenis } from "lenis/react";
+import type { MouseEvent } from "react";
+import { TransitionLink as Link } from "@/feature/components/loading/PageTransition";
 import { cn } from "@/lib/utils";
 
-const Navbar = () => {
-  const containerRef = useRef(null);
-  const menuRef = useRef(null);
-  const [isActive, setIsActive] = useState(false);
-  const [scrollPosition, setScrollPosition] = useState(0)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useGSAP(
-    () => {
-      handleMenuToggle(menuRef.current, isActive);
-    },
-
-    { scope: containerRef, dependencies: [isActive] },
+function ResumeButton({
+  href,
+  className,
+}: {
+  href: string | null;
+  className: string;
+}) {
+  const contents = (
+    <>
+      Resume <Download aria-hidden="true" size={15} />
+    </>
   );
+  return href ? (
+    <a href={href} download className={className}>
+      {contents}
+    </a>
+  ) : (
+    <button
+      type="button"
+      disabled
+      title="Resume PDF not available yet"
+      className={cn(className, "cursor-not-allowed opacity-60")}
+    >
+      {contents}
+    </button>
+  );
+}
 
-  useEffect(() => {
-    const handelScroll = () => {
-      const currentScrollState = window.scrollY
+export default function Navbar({ resumeHref }: { resumeHref: string | null }) {
+  const lenis = useLenis();
 
-      if (currentScrollState > scrollPosition && currentScrollState > 50) {
-        setIsVisible(false)
-      }
-      else {
-        setIsVisible(true)
-      }
-
-      setScrollPosition(currentScrollState)
+  function gotoTop(event: MouseEvent<HTMLAnchorElement>) {
+    if (
+      event.defaultPrevented ||
+      window.location.pathname !== "/" ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
     }
 
-    window.addEventListener("scroll", handelScroll)
-    return () => {
-      window.removeEventListener("scroll", handelScroll)
+    event.preventDefault();
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: reduceMotion });
+    } else {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
     }
-  }, [scrollPosition])
-
-
-  const navLinks = [
-    { href: "/menu", label: "Menu" },
-    { href: "/rotateScroll", label: "rotateScroll" },
-    { href: "/textReveal", label: "textReveal" },
-  ];
+  }
 
   return (
-    <div
-      ref={containerRef}
-      className={cn("bg-primary fixed inset-x-0 bottom-4 z-50 mx-auto flex h-auto w-[90%] flex-col-reverse overflow-hidden rounded-2xl border border-[#AEED00] py-2 pr-4 pl-2 md:bottom-6 md:w-175 md:rounded-[20px] md:pr-8 transition-transform duration-300", isVisible ? "translate-y-0" : "translate-y-[calc(100%+2rem)]")}
+    <header
+      data-portfolio-navbar
+      className="text-text-black pointer-events-none fixed inset-x-0 top-0 z-100"
     >
-      <div className="flex items-center justify-between">
-        <div className="flex w-72 items-center gap-5 md:w-150">
-          <div className="relative h-15 w-15 shrink-0 overflow-hidden rounded-lg bg-black/20 md:rounded-xl">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              src="/memoji/memoji-menu.mov"
-              className="absolute top-[52%] left-[47%] h-full w-full -translate-x-1/2 -translate-y-1/2 scale-140 object-contain"
-            />
-          </div>
-          <div className="flex flex-col overflow-hidden">
-            <h2 className="font-saans-collection text-base font-semibold uppercase md:text-lg">
-              Poorijak Rusamee
-            </h2>
-            <Marquee />
-          </div>
-        </div>
-
-        <div className="ml-4 shrink-0" onClick={() => setIsActive(!isActive)}>
-          <ListIcon weight="light" size={30} />
-        </div>
+      <div className="compact-nav:fixed compact-nav:top-auto compact-nav:right-4 compact-nav:bottom-[max(16px,env(safe-area-inset-bottom))] pointer-events-auto absolute top-3.5 right-5 isolate flex items-center gap-1.5">
+        <Link
+          href="/"
+          aria-label="Home"
+          onClick={gotoTop}
+          className="grid size-9 place-items-center rounded-full border border-black/10 bg-white shadow-xs hover:bg-neutral-100 pointer-coarse:size-11"
+        >
+          <House aria-hidden="true" size={16} />
+        </Link>
+        <ResumeButton
+          href={resumeHref}
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-black/10 bg-white px-3.5 text-[13px] font-medium shadow-xs hover:bg-neutral-50 pointer-coarse:h-11"
+        />
       </div>
-
-      <div
-        className={cn(
-          "font-advercase flex flex-col gap-3 overflow-hidden font-medium",
-          isActive && "my-5",
-        )}
-        ref={menuRef}
-        style={{ height: 0, opacity: 0 }}
-      >
-        {navLinks.map((link) => (
-          <div key={link.href}>
-            <Link
-              href={link.href}
-              className="group flex h-12 w-full items-center justify-between px-5 text-2xl"
-            >
-              <span className="animate-text">{link.label}</span>
-              <span className="animate-text transition-transform duration-300 ease-out group-hover:rotate-45">
-                <ArrowUpRightIcon size={24} />
-              </span>
-            </Link>
-          </div>
-        ))}
-      </div>
-    </div>
+    </header>
   );
-};
-
-export default Navbar;
+}

@@ -20,8 +20,10 @@ const greetings = [
   "100", // 100 - Finish
 ];
 
+let hasShownLoading = false;
+
 const LoadingContent = () => {
-  const [isDone, setIsDone] = useState(false);
+  const [isDone, setIsDone] = useState(() => hasShownLoading);
   const [index, setIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -29,7 +31,7 @@ const LoadingContent = () => {
   const columnsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    if (index >= greetings.length - 1) return;
+    if (isDone || index >= greetings.length - 1) return;
 
     const timeout = setTimeout(
       () => {
@@ -55,6 +57,7 @@ const LoadingContent = () => {
 
       gsap.delayedCall(1.3, () => {
         staggeredSlideUp(columnsRef.current, () => {
+          hasShownLoading = true;
           setIsDone(true);
         });
       });
@@ -66,6 +69,7 @@ const LoadingContent = () => {
   return (
     <div
       ref={containerRef}
+      data-home-preloader
       className="fixed inset-0 z-999 pointer-events-none"
     >
       <div className="absolute inset-0 flex pointer-events-auto">

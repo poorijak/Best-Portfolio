@@ -7,47 +7,47 @@ export interface WorkCarouselProps {
 export const workCarousel: WorkCarouselProps[] = [
   {
     type: "lg",
-    path: "/works/cmm.webp",
+    path: "/works/cmm/cmm-mainImage.webp",
     showPreview: true,
   },
   {
     type: "md",
-    path: "/works/donezo.webp",
+    path: "/works/donezo/donezo-mainImage.webp",
     showPreview: false,
   },
   {
     type: "xl",
-    path: "/works/grow-meow.webp",
+    path: "/works/grow-meow/grow-meow-mainImage.webp",
     showPreview: false,
   },
   {
     type: "vertical",
-    path: "/works/live-mate.webp",
+    path: "/works/live-mate/live-mate-mainImage.webp",
     showPreview: true,
   },
   {
     type: "lg",
-    path: "/works/mex.webp",
+    path: "/works/mex/mex-mainImage.webp",
     showPreview: true,
   },
   {
     type: "md",
-    path: "/works/muchMedia.webp",
+    path: "/works/muchmedia/muchmedia-mainImage.webp",
     showPreview: true,
   },
   {
     type: "xl",
-    path: "/works/vex.webp",
+    path: "/works/vex/vex-mainImage.webp",
     showPreview: true,
   },
   {
     type: "vertical",
-    path: "/works/way-n-go.webp",
+    path: "/works/way-n-go/way-n-go-mainImage.webp",
     showPreview: true,
   },
   {
     type: "lg",
-    path: "/works/wire+.webp",
+    path: "/works/wire-plus/wire-plus-mainImage.webp",
     showPreview: false,
   },
 ];

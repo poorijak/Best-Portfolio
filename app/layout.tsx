@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import "./globals.css";
 import { advercase, saans } from "@/fonts/fonts";
 import { Suspense } from "react";
@@ -8,6 +10,7 @@ import SmoothScroll from "@/feature/components/smoothScroll/smoothScroll";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
+import PageTransition from "@/feature/components/loading/PageTransition";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -21,6 +24,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const resumeHref = "/resume/ResumeV2.pdf";
+
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
       <body
@@ -29,8 +34,16 @@ export default function RootLayout({
         <SmoothScroll>
           <Toaster />
           <Cursor />
-          {children}
-          <Navbar />
+          <PageTransition>
+            {children}
+            <Navbar
+              resumeHref={
+                existsSync(join(process.cwd(), "public", resumeHref))
+                  ? resumeHref
+                  : null
+              }
+            />
+          </PageTransition>
         </SmoothScroll>
       </body>
     </html>

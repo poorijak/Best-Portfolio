@@ -58,20 +58,21 @@ const Carousel = () => {
 
   return (
     <div className="w-full overflow-hidden" ref={containerRef}>
-      <div className="flex w-max items-end gap-6.25" ref={movigContainerRef}>
+      <div className="flex w-max items-end gap-2" ref={movigContainerRef}>
         {[...workCarousel, ...workCarousel].map((work, i) => {
           if (!work.showPreview) return null;
 
           return (
             <div
               key={i}
+              data-icon-svg
               className={cn("relative shrink-0", sizeMap[work.type])}
             >
               <Image
                 src={work.path}
                 fill
                 alt="works"
-                className="border-border rounded-md border object-cover"
+                className="border-border rounded-2xl border object-cover"
               />
             </div>
           );
