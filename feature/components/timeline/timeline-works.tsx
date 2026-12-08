@@ -41,7 +41,7 @@ const WorksTimeline = ({ isFull = false }: WorksTimelineProps) => {
           isFull ? "text-5xl md:text-9xl" : "text-4xl md:text-6xl",
         )}
       >
-        Selected Works
+       SELECTED WORKS
       </h2>
 
       <div className="relative mt-20" ref={containerRef}>
@@ -79,7 +79,7 @@ const WorksTimeline = ({ isFull = false }: WorksTimelineProps) => {
                     />
                   </div>
                   <div className="mt-4">
-                    <h3 className="text-md font-semibold md:text-xl">
+                    <h3 className="text-md font-advercase font-semibold md:text-xl">
                       {work.name}
                     </h3>
                     <span className="md:text-md text-sm font-medium text-[#888888]">

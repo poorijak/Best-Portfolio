@@ -247,7 +247,7 @@ export default function WorksGallery({ embedded = false }: WorksGalleryProps) {
                 tabIndex={lap === 1 && index < works.length ? undefined : -1}
                 className="focus-visible:outline-text-black flex flex-col gap-2 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                <div className="relative isolate aspect-7/8 overflow-hidden rounded-xl bg-black/10">
+                <div className="relative isolate aspect-7/8 overflow-hidden rounded-xl border bg-black/10">
                   <Image
                     src={work.mainImage}
                     alt=""
@@ -256,7 +256,7 @@ export default function WorksGallery({ embedded = false }: WorksGalleryProps) {
                     className="object-cover"
                   />
                   {work.recommendation && (
-                    <div className="bg-primary absolute top-3 right-3 text-green-600 z-10 flex w-fit gap-2 rounded-full px-3 py-1">
+                    <div className="bg-primary absolute top-3 right-3 z-10 flex w-fit gap-2 rounded-full px-3 py-1 text-green-600">
                       <Crown size={13} />
 
                       <span className="text-xs font-medium text-green-600">
@@ -266,11 +266,11 @@ export default function WorksGallery({ embedded = false }: WorksGalleryProps) {
                   )}
                 </div>
                 <div className="flex flex-col gap-1 pb-1 text-black">
-                  <span className="font-advercase text-[11px] leading-tight font-medium opacity-75 lg:text-xs">
-                    {work.category}
-                  </span>
                   <span className="font-advercase line-clamp-2 text-sm leading-tight font-semibold lg:text-xl">
                     {work.name}
+                  </span>
+                  <span className=" text-[11px] leading-tight font-medium opacity-75 lg:text-xs">
+                    {work.category}
                   </span>
                 </div>
               </Link>

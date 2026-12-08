@@ -324,7 +324,7 @@ export default function WorkHero({ images }: { images: string[] }) {
                   <div
                     data-hero-drag
                     data-icon-svg
-                    className="bg-background relative size-full overflow-hidden rounded-xl border border-black/10 shadow-sm select-none motion-safe:cursor-grab motion-safe:active:cursor-grabbing"
+                    className="bg-background relative size-full overflow-hidden rounded-xl border shadow-sm select-none motion-safe:cursor-grab motion-safe:active:cursor-grabbing"
                   >
                     <Image
                       src={src}
