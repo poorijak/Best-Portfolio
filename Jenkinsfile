@@ -48,7 +48,7 @@ pipeline {
         DOCKER_REPO               = 'poorijak556/portfolio-web'
 
         APP_NAME                  = 'portfolio-app'
-        APP_URL                   = 'https://portfolio.bbxst-hub.dev/'
+        APP_URL                   = 'https://bbxst-hub.dev/'
         HOST_PORT                 = '3000'
 
         SSH_CREDENTIALS_ID        = 'remote-deploy-portfolio-web'
