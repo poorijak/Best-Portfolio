@@ -106,7 +106,7 @@ export default function WorksGallery({ embedded = false }: WorksGalleryProps) {
         infiniteTarget = embedded
           ? Math.max(0, infiniteTarget + delta)
           : infiniteTarget + delta;
-        smoothTo(infiniteTarget);
+        smoothTo(infiniteTarget, playhead.position);
       };
 
       let touchY = 0;
@@ -115,22 +115,26 @@ export default function WorksGallery({ embedded = false }: WorksGalleryProps) {
       };
 
       const onTouchMove = (event: TouchEvent) => {
+        if (event.touches.length !== 1) return;
+
         const currentY = event.touches[0].clientY;
         const delta = touchY - currentY;
         touchY = currentY;
 
-        if (!isLockedToGallery()) return;
+        if (!event.cancelable || !isLockedToGallery()) return;
         if (embedded && delta < 0 && infiniteTarget <= 0) {
           infiniteTarget = 0;
           return;
         }
 
-        if (event.cancelable) event.preventDefault();
+        event.preventDefault();
         event.stopPropagation();
         infiniteTarget = embedded
           ? Math.max(0, infiniteTarget + delta)
           : infiniteTarget + delta;
-        smoothTo(infiniteTarget);
+        smoothTo.tween.pause();
+        playhead.position = infiniteTarget;
+        paint();
       };
 
       const onScroll = () => {
@@ -148,10 +152,10 @@ export default function WorksGallery({ embedded = false }: WorksGalleryProps) {
         passive: false,
         capture: true,
       });
-      targetEl.addEventListener("touchstart", onTouchStart as EventListener, {
+      section.addEventListener("touchstart", onTouchStart, {
         passive: true,
       });
-      targetEl.addEventListener("touchmove", onTouchMove as EventListener, {
+      section.addEventListener("touchmove", onTouchMove, {
         passive: false,
         capture: true,
       });
@@ -166,17 +170,8 @@ export default function WorksGallery({ embedded = false }: WorksGalleryProps) {
         targetEl.removeEventListener("wheel", onWheel as EventListener, {
           capture: true,
         });
-        targetEl.removeEventListener(
-          "touchstart",
-          onTouchStart as EventListener,
-        );
-        targetEl.removeEventListener(
-          "touchmove",
-          onTouchMove as EventListener,
-          {
-            capture: true,
-          },
-        );
+        section.removeEventListener("touchstart", onTouchStart);
+        section.removeEventListener("touchmove", onTouchMove, { capture: true });
         if (embedded) {
           window.removeEventListener("scroll", onScroll);
         }

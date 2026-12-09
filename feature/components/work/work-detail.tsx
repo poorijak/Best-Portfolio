@@ -100,7 +100,7 @@ export default function WorkDetail({
             </Link>
             <div className="border-t border-black/15 pt-4">
               <h2 className="text-xl font-bold">{work.name}</h2>
-              <span className="bg-primary font-bold mt-4 inline-block rounded-full px-4 py-1 text-xs text-black">
+              <span className="bg-primary mt-4 inline-block rounded-full px-4 py-1 text-xs font-bold text-black">
                 {work.category}
               </span>
               {work.description && (
@@ -117,6 +117,7 @@ export default function WorkDetail({
               <Link
                 href={work.link}
                 data-icon-svg
+                target="_blank"
                 className="bg-primary font-advercase mt-auto w-full rounded-xl py-2 text-center"
               >
                 View Site
