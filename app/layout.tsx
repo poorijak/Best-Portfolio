@@ -24,7 +24,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const resumeHref = "/resume/ResumeV2.pdf";
+  const resumeHref = "/resume/Resume_poorijak.pdf";
 
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
